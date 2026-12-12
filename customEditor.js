@@ -1,4 +1,4 @@
-import { SKILL_CATALOG, createDefaultConfig } from '../core/config.js';
+import { SKILL_CATALOG, createDefaultConfig } from './config.js';
 
 const STORAGE_KEY = 'astra_custom_boss_cfg_v1';
 
