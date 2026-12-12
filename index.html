@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTRA : 별빛의 심연 — 2D & 3D 커스텀 보스전</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Ambient cosmic background canvas for menus & cutscenes -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Top Floating Audio / Navigation Controls -->
+    <header id="top-bar" class="hidden">
+      <div class="top-brand">
+        <span class="star-emblem">✦</span>
+        <span>ASTRA : ABYSS OF STARLIGHT</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-toggle-bgm" class="chip-btn" title="배경음악/효과음 토글">🔊 사운드 ON</button>
+        <button id="btn-back-menu" class="chip-btn danger">✕ 메인으로</button>
+      </div>
+    </header>
+
+    <!-- 1. TITLE / MAIN MENU SCREEN -->
+    <section id="screen-menu" class="screen active">
+      <div class="menu-hero">
+        <div class="astra-crest">
+          <div class="halo-ring outer"></div>
+          <div class="halo-ring inner"></div>
+          <img id="menu-astra-img" src="assets/astra_boss.jpg" alt="ASTRA" class="menu-astra-sprite" />
+        </div>
+        <div class="menu-title-block">
+          <p class="subtitle-tag">CELESTIAL BOSS ENCOUNTER // 2D &amp; 3D EDITION</p>
+          <h1 class="game-title">아스트라 <span class="title-en">ASTRA</span></h1>
+          <p class="game-desc">
+            무너진 은하의 수호자 <strong>아스트라</strong>와의 3페이즈 탄막 사투.<br />
+            스토리와 컷신이 담긴 <strong>일반 보스전</strong>, 혹은 직접 보스와 규칙을 설계하는 <strong>커스텀 보스전</strong>을 선택하세요.
+          </p>
+
+          <!-- Dimension Selector -->
+          <div class="dimension-selector">
+            <button class="dim-card selected" data-dim="2d">
+              <div class="dim-badge">2D TURN-BASED</div>
+              <div class="dim-name">2D 성좌 탄막전</div>
+              <div class="dim-info">리듬 콤보 공격 + 턴제 전략 + 탄막 회피 (은하 절단 듀얼 화면!)</div>
+            </button>
+            <button class="dim-card" data-dim="3d">
+              <div class="dim-badge">3D FIRST-PERSON</div>
+              <div class="dim-name">3D 1인칭 실시간 보스전</div>
+              <div class="dim-info">실시간 FPS 이동·대시·점프 + 3D 공간 탄막 + 리듬 성좌 사격</div>
+            </button>
+          </div>
+
+          <!-- Mode Buttons -->
+          <div class="mode-actions">
+            <button id="btn-start-normal" class="primary-btn glow-cyan">
+              <span class="btn-icon">⚔</span>
+              <span>
+                <strong>일반 보스전 (스토리 모드)</strong>
+                <small>오프닝 컷신 · 3페이즈 + 제2형태 · 2가지 멀티 엔딩</small>
+              </span>
+            </button>
+            <button id="btn-open-custom" class="primary-btn glow-violet">
+              <span class="btn-icon">⚙</span>
+              <span>
+                <strong>커스텀 보스전 (보스 스튜디오)</strong>
+                <small>패턴·속도·크기·아이템·HP·보호막을 내 마음대로 설계</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="quick-guide-bar">
+            <span>🎮 조작 요약:</span>
+            <span><strong>2D</strong> 방향키/WASD 이동 · Z/Space/클릭 확인</span>
+            <span>|</span>
+            <span><strong>3D</strong> WASD 이동 · Space 점프 · Shift 대시 · 마우스 조준/사격 · 1~4 아이템</span>
+            <span>|</span>
+            <span><strong>공통</strong> 블랙홀 탈출 <code>P</code>×3 · 은하 절단 <code>WASD</code>+<code>화살표</code></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CUTSCENE / STORY SCREEN -->
+    <section id="screen-cutscene" class="screen">
+      <div class="cutscene-stage">
+        <div class="cutscene-visual">
+          <div class="cutscene-aura"></div>
+          <img id="cutscene-portrait" src="" alt="Portrait" class="cutscene-portrait" />
+          <div id="cutscene-fx-layer"></div>
+        </div>
+        <div class="cutscene-dialogue-box">
+          <div class="speaker-row">
+            <span id="cutscene-speaker" class="speaker-name">ASTRA</span>
+            <span id="cutscene-chapter" class="chapter-tag">PROLOGUE</span>
+          </div>
+          <p id="cutscene-text" class="dialogue-text"></p>
+          <div class="cutscene-controls">
+            <span class="hint-text">Space / Enter / 클릭으로 다음</span>
+            <div>
+              <button id="btn-cutscene-skip" class="chip-btn">건너뛰기 ⏭</button>
+              <button id="btn-cutscene-next" class="chip-btn accent">다음 ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CUSTOM BOSS EDITOR SCREEN -->
+    <section id="screen-custom" class="screen">
+      <div class="custom-container">
+        <div class="custom-header">
+          <div>
+            <h2>⚙ 커스텀 보스 스튜디오 <span class="badge-sub">ASTRA ARCHITECT</span></h2>
+            <p>보스의 스탯, 스킬 속도/빈도/크기/데미지, 플레이어 능력치와 아이템, 스킬 순서를 자유롭게 커스텀하세요.</p>
+          </div>
+          <div class="custom-header-actions">
+            <select id="custom-preset-select" class="styled-select">
+              <option value="normal">프리셋: 일반 보스 기준</option>
+              <option value="bullet_hell">프리셋: 극한 탄막 지옥</option>
+              <option value="speedster">프리셋: 광속 5,000 오버드라이브</option>
+              <option value="glass_cannon">프리셋: 한방 승부 (고화력/저체력)</option>
+            </select>
+            <button id="btn-custom-save" class="chip-btn">💾 저장</button>
+            <button id="btn-custom-back" class="chip-btn">← 뒤로</button>
+            <button id="btn-custom-play" class="chip-btn accent big">▶ 이 설정으로 플레이</button>
+          </div>
+        </div>
+
+        <div class="custom-grid">
+          <!-- Column 1: Boss & Phase Settings -->
+          <div class="custom-panel">
+            <h3>👑 보스(아스트라) 설정</h3>
+            <div id="custom-boss-fields" class="field-list"></div>
+          </div>
+
+          <!-- Column 2: Player & Item Settings -->
+          <div class="custom-panel">
+            <h3>🛡 플레이어 &amp; 아이템 설정</h3>
+            <div id="custom-player-fields" class="field-list"></div>
+          </div>
+
+          <!-- Column 3: Skill Pool & Pattern Order -->
+          <div class="custom-panel wide">
+            <h3>✨ 보스 스킬 패턴 설계 (클릭하여 큐에 추가 / 활성화)</h3>
+            <div class="pattern-mode-row">
+              <label><input type="radio" name="patternOrderMode" value="queue" checked /> 지정 순서대로 발동 (큐)</label>
+              <label><input type="radio" name="patternOrderMode" value="random" /> 활성화된 스킬 중 랜덤</label>
+              <button id="btn-queue-clear" class="chip-btn small">큐 비우기</button>
+              <button id="btn-queue-all" class="chip-btn small">1~10 전체 채우기</button>
+            </div>
+            <div id="custom-skills-catalog" class="skills-catalog"></div>
+            <div class="queue-section">
+              <div class="queue-title">현재 스킬 발동 큐 <span id="queue-count">(0)</span></div>
+              <div id="custom-pattern-queue" class="pattern-queue"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BATTLE HUD + VIEWPORT (2D OR 3D) -->
+    <section id="screen-battle" class="screen">
+      <!-- Top Boss Bar -->
+      <div class="battle-hud-top">
+        <div class="boss-header-card">
+          <div class="boss-title-row">
+            <span id="hud-boss-name" class="boss-name">ASTRA — 성운의 수호자</span>
+            <span id="hud-phase-badge" class="phase-badge p1">PHASE 1</span>
+            <span id="hud-boss-debuff" class="debuff-pill hidden">별빛의 베임 (10.0s)</span>
+            <span id="hud-speed-badge" class="speed-pill">SKILL SPD: 0 / 5000</span>
+          </div>
+          <div class="boss-hp-outer">
+            <div id="hud-boss-hp-fill" class="boss-hp-fill"></div>
+            <div id="hud-boss-hp-text" class="boss-hp-text">500 / 500</div>
+          </div>
+          <div class="awakening-bar-row">
+            <span>각성 게이지 (은하 절단까지):</span>
+            <div class="awakening-pips" id="hud-awakening-pips">
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            </div>
+            <span id="hud-skill-banner" class="skill-banner">대기 중...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Stage Container (hosts either 2D Canvas or 3D Three.js Canvas) -->
+      <div id="battle-stage-wrap">
+        <canvas id="battle-2d-canvas" class="hidden"></canvas>
+        <div id="battle-3d-container" class="hidden"></div>
+
+        <!-- 3D Crosshair & Real-Time Rhythm Ring -->
+        <div id="fps-reticle-wrap" class="hidden">
+          <div class="fps-crosshair">
+            <div class="ch-dot"></div>
+            <div class="ch-ring"></div>
+          </div>
+          <div id="fps-rhythm-bar-wrap">
+            <div class="rhythm-bar-label">LMB / E : 리듬 성좌 사격 (<span id="fps-combo-left">4발</span>)</div>
+            <div class="rhythm-track" id="fps-rhythm-track">
+              <div class="rz-green"></div>
+              <div class="rz-yellow"></div>
+              <div class="rz-red"></div>
+              <div class="rz-black"></div>
+              <div class="rz-cursor" id="fps-rhythm-cursor"></div>
+            </div>
+          </div>
+          <div id="fps-lock-prompt" class="fps-lock-prompt">화면을 클릭하면 1인칭 시점 조준(Pointer Lock)이 활성화됩니다 (ESC 해제)</div>
+        </div>
+
+        <!-- 3D Split-Screen Divider for Galaxy Severance -->
+        <div id="split-divider-overlay" class="hidden">
+          <div class="split-label left">좌측 화면: <strong>WASD</strong></div>
+          <div class="split-beam"></div>
+          <div class="split-label right">우측 화면: <strong>화살표 (↑↓←→)</strong></div>
+        </div>
+
+        <!-- Black Hole Escape Prompt Overlay -->
+        <div id="blackhole-escape-overlay" class="hidden">
+          <div class="bh-warning">블랙홀 중력 포획!</div>
+          <div class="bh-keys">
+            <span class="bh-key" id="bh-p1">P</span>
+            <span class="bh-key" id="bh-p2">P</span>
+            <span class="bh-key" id="bh-p3">P</span>
+          </div>
+          <div class="bh-timer-bar"><div id="bh-timer-fill"></div></div>
+          <button id="btn-bh-mash" class="chip-btn accent">P 연타 탈출! (0 / 3)</button>
+        </div>
+
+        <!-- Total Damage Taken Floating Counter (+ 추가규칙) -->
+        <div id="total-damage-counter" class="hidden">
+          <span class="td-label">누적 피해</span>
+          <span id="td-value" class="td-value">-0</span>
+        </div>
+
+        <!-- Cut-in / Phase Flash Toast -->
+        <div id="battle-toast" class="hidden"></div>
+      </div>
+
+      <!-- Bottom Player HUD & 2D Action Menu -->
+      <div class="battle-hud-bottom">
+        <div class="player-status-bar">
+          <div class="player-hp-block">
+            <div class="php-label-row">
+              <span>PLAYER HP</span>
+              <span id="hud-player-hp-num">100 / 100</span>
+            </div>
+            <div class="player-hp-outer">
+              <div id="hud-player-hp-fill" class="player-hp-fill"></div>
+            </div>
+          </div>
+          <div id="hud-player-buffs" class="player-buffs"></div>
+          <div id="hud-3d-quickbar" class="quickbar-3d hidden"></div>
+        </div>
+
+        <!-- 2D Turn-Based Command Deck (hidden in 3D mode) -->
+        <div id="turn-command-deck" class="hidden">
+          <div id="turn-dialogue-line" class="turn-dialogue">✦ 아스트라의 성좌가 차갑게 빛나고 있다.</div>
+          <div id="turn-rhythm-panel" class="hidden">
+            <div class="rhythm-info">
+              <span>리듬 타이밍 공격 (<strong id="rhythm-hits-rem">4</strong>회 남음) — <strong>SPACE / Z / 클릭</strong>으로 타격!</span>
+              <span id="rhythm-last-mult" class="mult-tag">대기</span>
+            </div>
+            <div class="rhythm-track big" id="turn-rhythm-track">
+              <div class="rz-green"></div>
+              <div class="rz-yellow"></div>
+              <div class="rz-red"></div>
+              <div class="rz-black"></div>
+              <div class="rz-cursor" id="turn-rhythm-cursor"></div>
+            </div>
+          </div>
+          <div id="turn-submenu" class="hidden"></div>
+          <div id="turn-buttons" class="turn-buttons">
+            <button class="cmd-btn" data-cmd="attack">⚔ 공격 (ATTACK)</button>
+            <button class="cmd-btn" data-cmd="item">🍎 아이템 (ITEM)</button>
+            <button class="cmd-btn" data-cmd="guard">🛡 방어 (GUARD)</button>
+            <button class="cmd-btn" data-cmd="scan">✦ 관찰 (SCAN)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ENDING SCREEN -->
+    <section id="screen-ending" class="screen">
+      <div class="ending-card">
+        <div id="ending-badge" class="ending-badge">VICTORY</div>
+        <h2 id="ending-title">여명의 별빛</h2>
+        <p id="ending-story" class="ending-story"></p>
+        <div id="ending-stats" class="ending-stats"></div>
+        <div class="ending-actions">
+          <button id="btn-ending-retry" class="primary-btn glow-cyan"><span>↻ 다시 도전하기</span></button>
+          <button id="btn-ending-menu" class="chip-btn">메인 메뉴로</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
