@@ -1,11 +1,11 @@
-import { createDefaultConfig, STORY_CUTSCENES, ENDINGS } from './core/config.js';
-import { assets } from './core/assets.js';
-import { sound } from './core/audio.js';
-import { BossBattleState } from './core/bossState.js';
-import { Battle2DEngine } from './2d/battle2d.js';
-import { Battle3DEngine } from './3d/battle3d.js';
-import { CustomEditorUI } from './ui/customEditor.js';
-import { CutscenePlayer } from './ui/cutscenes.js';
+import { createDefaultConfig, STORY_CUTSCENES, ENDINGS } from './config.js';
+import { assets } from './assets.js';
+import { sound } from './audio.js';
+import { BossBattleState } from './bossState.js';
+import { Battle2DEngine } from './battle2d.js';
+import { Battle3DEngine } from './battle3d.js';
+import { CustomEditorUI } from './customEditor.js';
+import { CutscenePlayer } from './cutscenes.js';
 
 class GameApp {
   constructor() {
