@@ -316,15 +316,15 @@ class AssetRegistry {
       apple,
       cosmicBg
     ] = await Promise.all([
-      loadImage('assets/astra_boss.jpg'),
-      loadImage('assets/astra_awakened.jpg'),
-      loadImage('assets/sword_milkyway.jpg'),
-      loadImage('assets/sword_void.jpg'),
-      loadImage('assets/blackhole_vfx.jpg'),
-      loadImage('assets/starlight_arrow.jpg'),
-      loadImage('assets/curved_star.jpg'),
-      loadImage('assets/apple_item.jpg'),
-      loadImage('assets/cosmic_bg.jpg')
+      loadImage('./astra_boss.jpg'),
+      loadImage('./astra_awakened.jpg'),
+      loadImage('./sword_milkyway.jpg'),
+      loadImage('./sword_void.jpg'),
+      loadImage('./blackhole_vfx.jpg'),
+      loadImage('./starlight_arrow.jpg'),
+      loadImage('./curved_star.jpg'),
+      loadImage('./apple_item.jpg'),
+      loadImage('./cosmic_bg.jpg')
     ]);
 
     this.sprites = {
