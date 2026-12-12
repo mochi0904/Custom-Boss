@@ -1,4 +1,4 @@
-import { sound } from '.audio.js';
+import { sound } from './audio.js';
 
 export class CutscenePlayer {
   constructor() {
