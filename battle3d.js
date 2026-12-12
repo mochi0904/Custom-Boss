@@ -1,6 +1,6 @@
-import * as THREE from '../../lib/three.module.js';
-import { assets } from '../core/assets.js';
-import { sound } from '../core/audio.js';
+import * as THREE from '././lib/three.module.js';
+import { assets } from './core/assets.js';
+import { sound } from './core/audio.js';
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
