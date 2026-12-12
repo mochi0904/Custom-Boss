@@ -124,13 +124,13 @@ export const STORY_CUTSCENES = {
     {
       speaker: '나레이션',
       chapter: 'PROLOGUE : 무너진 성좌',
-      portrait: 'assets/astra_boss.jpg',
+      portrait: './astra_boss.jpg',
       text: '은하의 끝자락, 별빛이 얼어붙은 제단 위에서 한때 별들을 엮던 수호자 [아스트라]가 홀로 눈을 떴다.'
     },
     {
       speaker: '아스트라',
       chapter: 'PROLOGUE : 별빛의 시련',
-      portrait: 'assets/astra_boss.jpg',
+      portrait: './astra_boss.jpg',
       text: '"수천 년의 밤을 버텨온 나의 성운을… 작은 불꽃 하나가 건드리려 하는가. 좋지. 네 리듬과 의지가 별의 심연을 견뎌낼 수 있는지 시험해주마."'
     },
     {
@@ -144,7 +144,7 @@ export const STORY_CUTSCENES = {
     {
       speaker: '아스트라',
       chapter: 'SHIELD SHATTERED',
-      portrait: 'assets/astra_boss.jpg',
+      portrait: './astra_boss.jpg',
       text: '"호오… 그 500의 성운 장막을 찢어냈군. 하지만 방금 무너진 것은 내 껍질에 불과해. 진짜 별빛의 무게(HP 5,000)를 마주해라!"'
     }
   ],
@@ -152,7 +152,7 @@ export const STORY_CUTSCENES = {
     {
       speaker: '아스트라',
       chapter: 'PHASE 2 : 황혼의 각성',
-      portrait: 'assets/astra_boss.jpg',
+      portrait: './astra_boss.jpg',
       text: '"HP 66% 이하… 내 심장부의 황혼이 깨어나고 있어! 이제부터 검은 더 빠르고, 별빛은 더욱 날카롭게 너를 베어낼 것이다!"'
     }
   ],
@@ -160,7 +160,7 @@ export const STORY_CUTSCENES = {
     {
       speaker: '아스트라',
       chapter: 'PHASE 3 : 종말의 은하',
-      portrait: 'assets/astra_awakened.jpg',
+      portrait: './astra_awakened.jpg',
       text: '"성좌의 붕괴가 시작되었다! 남은 생명력이 줄어들수록, 우주의 모든 궤적이 광속으로 폭주한다!"'
     }
   ],
@@ -168,7 +168,7 @@ export const STORY_CUTSCENES = {
     {
       speaker: '아스트라',
       chapter: 'AWAKENING : 은하 절단',
-      portrait: 'assets/astra_awakened.jpg',
+      portrait: './astra_awakened.jpg',
       text: '"다섯 번의 별을 견뎠다면… 차원 자체를 둘로 가르겠다! 좌측은 WASD, 우측은 화살표로 버텨내라!"'
     }
   ],
@@ -176,7 +176,7 @@ export const STORY_CUTSCENES = {
     {
       speaker: '아스트라',
       chapter: 'FINAL FORM : 제2형태 (HP 3)',
-      portrait: 'assets/astra_awakened.jpg',
+      portrait: './astra_awakened.jpg',
       text: '"아직 끝나지 않았어…! 내 모든 마력을 단 3의 불씨에 응축한다. 어떤 치명타도 단 1의 피해만 입힐 수 있을 뿐… [최후의 일격]을 받아라!"'
     }
   ]
