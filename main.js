@@ -1,4 +1,3 @@
-alert("MAIN.JS 실행 성공!");
 import { createDefaultConfig, STORY_CUTSCENES, ENDINGS } from './config.js';
 import { assets } from './assets.js';
 import { sound } from './audio.js';
