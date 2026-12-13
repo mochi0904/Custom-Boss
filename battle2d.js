@@ -419,14 +419,14 @@ export class Battle2DEngine {
             x1: cx,
             y1: topY,
             angle: Math.PI / 2 + ang,
-            width: 36 * sizeMult,
+            width: 1000 * sizeMult,
             duration: 3.0 * durMult,
             elapsed: 0,
             tickTimer: 0,
             sweepDir: ang === 0 ? (Math.random() < 0.5 ? 1 : -1) : Math.sign(ang)
           });
         });
-        this.ui.showToast(split3 ? '🌌 은하수가 3갈래로 분열했습니다!' : '🌌 은하수 광선 발사!');
+        this.ui.showToast(split3 ? '🌌 은하수가 분열했습니다!' : '🌌 은하수가 모든 플레이어에게 분노했습니다!');
         this.activeSkill = { id: 5, elapsed: 0, duration: 3.2 * durMult };
         break;
       }
@@ -874,7 +874,7 @@ export class Battle2DEngine {
           y2: cy + Math.sin(rad) * len,
           angle: rad,
           timer: 0,
-          delay: 2.0,
+          delay: 0.7,
           width: 24 * sk.sizeMult,
           isSeverance: false
         });
